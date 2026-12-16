@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI Calculator for Men UK – Check Your BMI</title>
+  <meta name="description" content="Work out your BMI as a man in the UK. Use metric or imperial units, see the NHS category, your healthy weight range and waist guidance.">
+  <link rel="canonical" href="https://your-domain.pages.dev/men.html">
+  <meta property="og:title" content="BMI Calculator for Men UK">
+  <meta property="og:description" content="Free BMI calculator for men with NHS categories and healthy weight range.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "BMI Calculator for Men UK",
+        "url": "https://your-domain.pages.dev/men.html",
+        "inLanguage": "en-GB"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://your-domain.pages.dev/" },
+          { "@type": "ListItem", "position": 2, "name": "BMI calculator for men", "item": "https://your-domain.pages.dev/men.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Is a BMI of 25 bad for a man?", "acceptedAnswer": { "@type": "Answer", "text": "A BMI of 25 is the start of the overweight range in the NHS categories, which is 25 to 29.9. It is a prompt to look at your diet, activity and waist size, and to speak to a GP if you are worried. It is not a diagnosis." } },
+          { "@type": "Question", "name": "Does BMI work differently for men?", "acceptedAnswer": { "@type": "Answer", "text": "The formula and the adult categories are the same for men and women. Men often carry more fat around the middle, so waist size is a useful extra check alongside BMI." } },
+          { "@type": "Question", "name": "Is BMI accurate for muscular men?", "acceptedAnswer": { "@type": "Answer", "text": "BMI does not separate muscle from fat, so a muscular man can have a high BMI and still be healthy. Waist measurement and a conversation with a GP can give a clearer picture." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">BMI<span>Calc</span> UK</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Calculator</a>
+        <a href="men.html">Men</a>
+        <a href="women.html">Women</a>
+        <a href="teens.html">Teenagers</a>
+        <a href="how-to-calculate-bmi.html">How to</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <p class="breadcrumb"><a href="index.html">Home</a> / BMI calculator for men</p>
+      <h1>BMI Calculator for Men</h1>
+      <p class="lead">Check your body mass index as a man in the UK, see your NHS category and find your healthy weight range.</p>
+    </section>
+
+    <div class="container layout">
+      <section class="card calculator" aria-labelledby="calc-title">
+        <h2 id="calc-title">Check your BMI</h2>
+
+        <fieldset class="unit-switch">
+          <legend>Choose your units</legend>
+          <label><input type="radio" name="units" value="metric" checked> Metric (cm and kg)</label>
+          <label><input type="radio" name="units" value="imperial"> Imperial (ft, in and stone/lb)</label>
+        </fieldset>
+
+        <form id="bmi-form" novalidate>
+          <div class="metric-fields">
+            <label for="height-cm">Height (cm)</label>
+            <input id="height-cm" type="number" inputmode="decimal" min="50" max="250" placeholder="for example 178">
+            <label for="weight-kg">Weight (kg)</label>
+            <input id="weight-kg" type="number" inputmode="decimal" min="20" max="300" placeholder="for example 80">
+          </div>
+
+          <div class="imperial-fields" hidden>
+            <label for="height-ft">Height (feet)</label>
+            <input id="height-ft" type="number" inputmode="numeric" min="1" max="8" placeholder="for example 5">
+            <label for="height-in">Height (inches)</label>
+            <input id="height-in" type="number" inputmode="numeric" min="0" max="11" placeholder="for example 10">
+            <label for="weight-st">Weight (stone)</label>
+            <input id="weight-st" type="number" inputmode="numeric" min="0" max="47" placeholder="for example 12">
+            <label for="weight-lb">Weight (pounds)</label>
+            <input id="weight-lb" type="number" inputmode="decimal" min="0" max="13" placeholder="for example 0">
+          </div>
+
+          <div class="optional-fields">
+            <label for="age">Age (optional)</label>
+            <input id="age" type="number" inputmode="numeric" min="18" max="120" placeholder="for example 40">
+            <label for="sex">Sex (optional)</label>
+            <select id="sex">
+              <option value="">Prefer not to say</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+
+          <div class="button-row">
+            <button type="submit" class="btn primary">Calculate BMI</button>
+            <button type="button" class="btn ghost" id="reset-btn">Reset</button>
+          </div>
+        </form>
+
+        <section class="result" id="result" aria-live="polite" hidden>
+          <p class="bmi-value">Your BMI is <strong id="bmi-number">--</strong></p>
+          <p class="bmi-category" id="bmi-category">--</p>
+          <p id="healthy-range"></p>
+          <button type="button" class="btn ghost small" id="copy-btn">Copy result</button>
+          <p class="note">BMI is a screening tool. It does not measure body fat directly and may be less accurate for athletes and people with high muscle mass. Speak to a GP or nurse for advice.</p>
+        </section>
+
+        <p class="formula"><strong>Formula:</strong> BMI = weight in kilograms divided by height in metres, squared.</p>
+      </section>
+
+      <aside class="ad-slot ad-slot-side" aria-label="Advertisement" data-slot="side">
+        <!-- AdSense code goes here later -->
+        <span>Advertisement</span>
+      </aside>
+    </div>
+
+    <div class="container ad-slot ad-slot-top" aria-label="Advertisement"><span>Advertisement</span></div>
+
+    <section class="container content">
+      <h2>NHS BMI categories for men</h2>
+      <p>The NHS uses the same adult categories for men and women. Your BMI is worked out from your weight and height, and the result falls into one of these groups.</p>
+      <table class="categories">
+        <thead><tr><th>BMI</th><th>Category</th></tr></thead>
+        <tbody>
+          <tr><td>Below 18.5</td><td>Underweight</td></tr>
+          <tr><td>18.5 to 24.9</td><td>Healthy weight</td></tr>
+          <tr><td>25 to 29.9</td><td>Overweight</td></tr>
+          <tr><td>30 and above</td><td>Obese</td></tr>
+        </tbody>
+      </table>
+
+      <div class="ad-slot ad-slot-middle" aria-label="Advertisement"><span>Advertisement</span></div>
+
+      <h2>Waist size and men's health</h2>
+      <p>BMI does not show where your fat is stored. For men, the NHS says a waist measurement over 94 centimetres (37 inches) can mean an increased risk to health, and over 102 centimetres (40 inches) means a higher risk. To measure, stand relaxed, breathe out and measure around the middle, halfway between the bottom of your ribs and the top of your hip bone.</p>
+
+      <h2>Muscle, age and BMI for men</h2>
+      <p>Men with a lot of muscle, such as people who lift weights or play contact sports, can have a high BMI and still be fit and healthy. Older men may lose muscle over time, so a BMI in the healthy range does not always mean good health. If you are unsure, speak to a GP or nurse.</p>
+
+      <h2>Frequently asked questions</h2>
+      <details>
+        <summary>Is a BMI of 25 bad for a man?</summary>
+        <p>A BMI of 25 is the start of the overweight range in the NHS categories, which is 25 to 29.9. It is a prompt to look at your diet, activity and waist size, and to speak to a GP if you are worried. It is not a diagnosis.</p>
+      </details>
+      <details>
+        <summary>Does BMI work differently for men?</summary>
+        <p>The formula and the adult categories are the same for men and women. Men often carry more fat around the middle, so waist size is a useful extra check alongside BMI.</p>
+      </details>
+      <details>
+        <summary>Is BMI accurate for muscular men?</summary>
+        <p>BMI does not separate muscle from fat, so a muscular man can have a high BMI and still be healthy. Waist measurement and a conversation with a GP can give a clearer picture.</p>
+      </details>
+
+      <p>Want to compare? Try the <a href="index.html">main BMI calculator</a>, or read <a href="how-to-calculate-bmi.html">how to calculate BMI</a> step by step.</p>
+    </section>
+
+    <div class="container ad-slot ad-slot-bottom" aria-label="Advertisement"><span>Advertisement</span></div>
+  </main>
+
+  <div class="cookie-banner" id="cookie-banner" hidden>
+    <p>We use cookies to show ads and understand traffic. <a href="privacy.html">Read our privacy policy</a>.</p>
+    <div class="button-row">
+      <button type="button" class="btn primary small" id="cookie-accept">Accept</button>
+      <button type="button" class="btn ghost small" id="cookie-decline">Decline</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav aria-label="Footer navigation">
+        <a href="index.html">Calculator</a>
+        <a href="men.html">Men</a>
+        <a href="women.html">Women</a>
+        <a href="teens.html">Teenagers</a>
+        <a href="how-to-calculate-bmi.html">How to calculate BMI</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <p>This tool is for information only and is not medical advice.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
