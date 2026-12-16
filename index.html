@@ -16,6 +16,12 @@
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "Organization",
+        "name": "Your Company Name",
+        "url": "https://your-domain.pages.dev/",
+        "email": "[your email here]"
+      },
+      {
         "@type": "WebSite",
         "name": "UK BMI Calculator",
         "url": "https://your-domain.pages.dev/",
@@ -37,7 +43,9 @@
           { "@type": "Question", "name": "Is BMI the same for men and women?", "acceptedAnswer": { "@type": "Answer", "text": "The formula is the same for men and women, and the NHS categories are the same for adults. However, men and women often carry fat in different places, so BMI can be read differently for some people. Waist measurement can add useful information." } },
           { "@type": "Question", "name": "Is BMI accurate for everyone?", "acceptedAnswer": { "@type": "Answer", "text": "BMI is a useful guide for most adults, but it does not measure body fat directly. It may be less accurate for athletes, people with high muscle mass, pregnant women and older adults." } },
           { "@type": "Question", "name": "Can children use this BMI calculator?", "acceptedAnswer": { "@type": "Answer", "text": "For children and teenagers under 18, BMI must be read against age and sex percentiles, not the adult categories. Please use the NHS guidance for children or speak to a health professional." } },
-          { "@type": "Question", "name": "Does this calculator store my data?", "acceptedAnswer": { "@type": "Answer", "text": "No. The calculator runs in your browser. The numbers you enter are not sent to a server or saved by this website." } }
+          { "@type": "Question", "name": "Does this calculator store my data?", "acceptedAnswer": { "@type": "Answer", "text": "No. The calculator runs in your browser. The numbers you enter are not sent to a server or saved by this website." } },
+          { "@type": "Question", "name": "What BMI is considered overweight or obese in the UK?", "acceptedAnswer": { "@type": "Answer", "text": "In the UK, the NHS considers a BMI of 25 to 29.9 to be overweight, and a BMI of 30 or above to be obese. A BMI of 18.5 to 24.9 is the healthy weight range for most adults. These categories are a guide, so speak to a GP or nurse for advice that suits you." } },
+          { "@type": "Question", "name": "What is the NHS BMI calculator?", "acceptedAnswer": { "@type": "Answer", "text": "The NHS BMI calculator works out your body mass index from your height and weight, then shows which adult category you fall into. This website follows the same NHS categories and formula, so you can check your result here in seconds. For children, the NHS uses age and sex percentiles instead." } }
         ]
       }
     ]
@@ -47,7 +55,7 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="index.html">BMI<span>Calc</span> UK</a>
+      <a class="logo" href="index.html">BMI<span>Calc</span></a>
       <nav aria-label="Main navigation">
         <a href="index.html">Calculator</a>
         <a href="men.html">Men</a>
@@ -61,7 +69,7 @@
 
   <main>
     <section class="hero container">
-      <h1>BMI Calculator UK</h1>
+      <h1>BMI Calculator</h1>
       <p class="lead">Work out your body mass index in seconds, see your NHS category and find your healthy weight range.</p>
     </section>
 
@@ -171,6 +179,14 @@
       <details>
         <summary>Is BMI accurate for everyone?</summary>
         <p>BMI is a useful guide for most adults, but it does not measure body fat directly. It may be less accurate for athletes, people with high muscle mass, pregnant women and older adults.</p>
+      </details>
+      <details>
+        <summary>What BMI is considered overweight or obese in the UK?</summary>
+        <p>In the UK, the NHS considers a BMI of 25 to 29.9 to be overweight, and a BMI of 30 or above to be obese. A BMI of 18.5 to 24.9 is the healthy weight range for most adults. These categories are a guide, so speak to a GP or nurse for advice that suits you.</p>
+      </details>
+      <details>
+        <summary>What is the NHS BMI calculator?</summary>
+        <p>The NHS BMI calculator works out your body mass index from your height and weight, then shows which adult category you fall into. This website follows the same NHS categories and formula, so you can check your result here in seconds. For children, the NHS uses age and sex percentiles instead.</p>
       </details>
       <details>
         <summary>Can children use this BMI calculator?</summary>
